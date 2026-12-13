@@ -239,7 +239,8 @@ export function responder(estado, entrada, ctx = {}) {
       return volver(texto("Vaya, ese hueco acaba de ocuparse. Elige otro:"));
     }
     const s = servicioDe(neg, e.servicio);
-    const nuevaCita = { id: "c" + ahora.getTime().toString(36) + Math.random().toString(36).slice(2, 6), fecha: e.fecha, min: e.min, servicio: e.servicio, nombre: e.nombre, telefono: ctx.telefono || null };
+    const nuevoId = ctx.nuevoId || (() => "c" + ahora.getTime().toString(36) + Math.random().toString(36).slice(2, 6));
+    const nuevaCita = { id: nuevoId(), fecha: e.fecha, min: e.min, servicio: e.servicio, nombre: e.nombre, telefono: ctx.telefono || null };
     const cancelada = e.cambiando;
     limpiar(e);
     return fin(

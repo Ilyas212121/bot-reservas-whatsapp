@@ -1,6 +1,7 @@
 // Almacenamiento de citas, estados de conversación y mensajes ya procesados.
 // En memoria por defecto. Si defines DATA_FILE, las citas y estados se guardan en un JSON.
-import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 
 export function crearStore(archivo = process.env.DATA_FILE || null) {
   let datos = { citas: [], estados: {} };
@@ -11,6 +12,7 @@ export function crearStore(archivo = process.env.DATA_FILE || null) {
   }
   function guardar() {
     if (!archivo) return;
+    mkdirSync(dirname(archivo), { recursive: true });
     writeFileSync(archivo + ".tmp", JSON.stringify(datos, null, 2));
     renameSync(archivo + ".tmp", archivo);
   }

@@ -56,6 +56,7 @@ git clone https://github.com/Ilyas212121/bot-reservas-whatsapp.git
 cd bot-reservas-whatsapp
 
 npm run chat   # conversa con el bot en la terminal
+npm run demo   # demo web en http://localhost:4180
 npm test       # ejecuta los tests
 ```
 
