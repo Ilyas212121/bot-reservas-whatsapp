@@ -4,7 +4,7 @@ import { responder, estadoInicial } from "./flow.js";
 import { negocio } from "./config.js";
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-const citas = [];
+let citas = [];
 let estado = estadoInicial();
 let pendiente = null; // opciones numeradas del último mensaje
 
@@ -18,6 +18,7 @@ function mostrar(m) {
 function paso(entrada) {
   const r = responder(estado, entrada, { citas, nombre: "Cliente", telefono: "consola" });
   estado = r.estado;
+  if (r.cancelada) citas = citas.filter((c) => c.id !== r.cancelada);
   if (r.nuevaCita) citas.push(r.nuevaCita);
   r.mensajes.forEach(mostrar);
 }

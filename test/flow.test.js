@@ -27,7 +27,9 @@ test("saluda con botones", () => {
 
 test("reserva completa genera una cita", () => {
   const { nueva } = correr([txt("hola"), btn("reservar"), btn("s:corte"), btn("d:" + sumarDias(HOY, 1)), btn("h:600"), btn("ok")]);
-  assert.deepEqual({ ...nueva }, { fecha: sumarDias(HOY, 1), min: 600, servicio: "corte", nombre: "Alex", telefono: "t" });
+  const { id, ...resto } = nueva;
+  assert.ok(id);
+  assert.deepEqual(resto, { fecha: sumarDias(HOY, 1), min: 600, servicio: "corte", nombre: "Alex", telefono: "t" });
 });
 
 test("no ofrece el domingo ni horas pasadas", () => {

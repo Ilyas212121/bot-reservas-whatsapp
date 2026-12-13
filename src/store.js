@@ -18,6 +18,7 @@ export function crearStore(archivo = process.env.DATA_FILE || null) {
   return {
     citas: () => datos.citas,
     anadirCita(c) { datos.citas.push(c); guardar(); },
+    anularCita(id) { datos.citas = datos.citas.filter((c) => c.id !== id); guardar(); },
     estado: (tel) => datos.estados[tel] || null,
     guardarEstado(tel, e) { datos.estados[tel] = e; guardar(); },
     yaVisto(id) {

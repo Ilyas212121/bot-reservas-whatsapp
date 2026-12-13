@@ -40,6 +40,7 @@ export async function procesar(msg, store, enviarFn = enviar) {
   const estado = store.estado(msg.de) || estadoInicial();
   const r = responder(estado, msg.entrada, { citas: store.citas(), nombre: msg.nombre, telefono: msg.de });
   store.guardarEstado(msg.de, r.estado);
+  if (r.cancelada) store.anularCita(r.cancelada);
   if (r.nuevaCita) store.anadirCita(r.nuevaCita);
   for (const m of r.mensajes) await enviarFn(msg.de, m);
 }
