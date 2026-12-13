@@ -1,13 +1,13 @@
 # Bot de reservas por WhatsApp
 
-[![Tests](https://github.com/Ilyas212121/bot-reservas-whatsapp/actions/workflows/test.yml/badge.svg)](https://github.com/Ilyas212121/bot-reservas-whatsapp/actions/workflows/test.yml)
+[![Tests](https://github.com/ilbendev/bot-reservas-whatsapp/actions/workflows/test.yml/badge.svg)](https://github.com/ilbendev/bot-reservas-whatsapp/actions/workflows/test.yml)
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.6-339933)
 ![Dependencias](https://img.shields.io/badge/dependencias-0-brightgreen)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
 
 Asistente que permite a los clientes de un negocio **reservar cita hablando por WhatsApp**, sin descargar ninguna app ni registrarse. Pensado para peluquerías, clínicas, talleres, centros de estética y cualquier negocio que viva de las citas.
 
-### 👉 [Probar la demo en el navegador](https://ilyas212121.github.io/bot-reservas-whatsapp/)
+### 👉 [Probar la demo en el navegador](https://ilbendev.github.io/bot-reservas-whatsapp/)
 
 > La demo usa un negocio **ficticio** (Barbería Nórdica). El simulador ejecuta exactamente la misma lógica de conversación que el bot conectado a WhatsApp.
 
@@ -52,7 +52,7 @@ Cliente (WhatsApp) ──► Webhook (src/server.js) ──► Lógica (src/flow
 Necesitas [Node.js](https://nodejs.org) 20.6 o superior. No hay que instalar nada más.
 
 ```bash
-git clone https://github.com/Ilyas212121/bot-reservas-whatsapp.git
+git clone https://github.com/ilbendev/bot-reservas-whatsapp.git
 cd bot-reservas-whatsapp
 
 npm run chat   # conversa con el bot en la terminal
@@ -109,7 +109,7 @@ test/              Tests (node:test)
 
 **Ilyas Benbraitit Karim**, estudiante de Desarrollo de Aplicaciones Web (2º DAW). Busco empresa para hacer las prácticas.
 
-- GitHub: [@Ilyas212121](https://github.com/Ilyas212121)
+- GitHub: [@ilbendev](https://github.com/ilbendev)
 
 Proyecto desarrollado con ayuda de herramientas de inteligencia artificial.
 
